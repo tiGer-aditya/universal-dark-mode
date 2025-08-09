@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Universal Dark Mode",
+  "version": "1.0.1",
+  "description": "Forces every site into dark mode without breaking images or UI.",
+  "permissions": ["scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_start"
+    }
+  ]
+}
